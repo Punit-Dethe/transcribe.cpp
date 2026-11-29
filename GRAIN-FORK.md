@@ -102,3 +102,20 @@ Safe Rust passes 14 library and 10 no-model tests, Clippy with `-D warnings`,
 `grain_contract` (`contract=6 abi=54c13920a14bb4b6`). Model-gated native
 Nemotron tests (`TRANSCRIBE_BUILD_REAL_MODEL_TESTS`) use POSIX `setenv` and do
 not build on MSVC, the same as the existing Sortformer gated test.
+
+## Upstream 0.4.2 (2026-11-29)
+
+Merged Handy transcribe.cpp **v0.4.2** (`275cd50d`) over the 0.4.0 patch
+stack, and cherry-picked upstream's `a0729fa5` from 0.5 so non-Apple builds
+default to no system BLAS (no libopenblas runtime dependency). Both Rust
+packages are now 0.4.2. The only public ABI change is upstream's `no_mmap`
+load parameter: CPU and Metal serve weights from the memory-mapped model
+file by default, so a loaded model file must be replaced by rename, never
+rewritten in place. Contract revision 6 and IDs 29–31 are unchanged; the
+semantic ABI is now `ca6210cb5ea18ccd`.
+
+Local verification (Windows x64, static CPU Release): 63 native tests pass
+(the CLI diarize smoke skips without its fixture env). Safe Rust with `serde`
+passes all library and no-model tests; regenerated Rust/Python/TypeScript
+bindings and the Swift pin are drift-clean; `grain_contract` reports
+`contract=6 abi=ca6210cb5ea18ccd`.
